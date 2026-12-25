@@ -15,6 +15,20 @@ authRouter.post("/register", authController.registerUserController)
  * @description login user with email and password
  * @access Public
  */
-authRouter.post("/api/login", authController.loginUserController)
+authRouter.post("/login", authController.loginUserController)
+
+/**
+ * @route POST /api/auth/logout
+ * @description logout user and add token to blacklist
+ * @access Public
+ */
+  authRouter.get("/logout", authController.logoutUserController)
+
+/**
+ * @route GET /api/auth/get-me
+ * @description get logged in user details
+ * @access Private
+ */
+authRouter.get("/get-me", )
 
 module.exports = authRouter
